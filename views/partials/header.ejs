@@ -1,0 +1,14 @@
+<header class="header-nav py-2">
+    <div class="container d-flex align-items-center">
+        <a href="/">
+            <img src="/images/logo.png" alt="Weekly Readings Logo" width="64" height="64">
+        </a>
+        <nav class="ms-3">
+            <a href="/" class="nav-link-custom">Home Page</a>
+            <% if (typeof breadcrumb !== 'undefined' && breadcrumb) { %>
+                <span class="breadcrumb-separator mx-2">›</span>
+                <a href="/book/<%= encodeURIComponent(breadcrumb) %>" class="nav-link-custom active"><%= breadcrumb %></a>
+            <% } %>
+        </nav>
+    </div>
+</header>

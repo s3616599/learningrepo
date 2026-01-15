@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <div class="container mx-auto min-vh-100 d-flex flex-column">
+
+        <%- include('partials/header', { breadcrumb: null }) %>
+
+        <!-- Main content -->
+        <main class="flex-grow-1 py-4">
+            <div class="row">
+                <!-- Your profile -->
+                <div class="col-lg-4 col-md-5 mb-4">
+                    <%- include('partials/profile') %>
+                </div>
+
+                <!-- The reading list is shown here -->
+                <div class="col-lg-8 col-md-7">
+                    <section id="reading-list">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h2 class="reading-list-title mb-0">Recommended <b>READING LIST</b></h2>
+                            <form action="/" method="POST" class="refresh-form">
+                                <button type="submit" class="btn btn-primary refresh-btn" id="refreshBtn" onclick="handleRefresh(this)">
+                                    Refresh
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Monday-Wednesday: TEXTBOOK -->
+                        <section class="reading-section">
+                            <h3 class="day-header">Monday-Wednesday</h3>
+                            <% if (textbooks && textbooks.length > 0) { %>
+                                <% textbooks.forEach(function(book) { %>
+                                    <%- include('partials/bookCard', { book: book }) %>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="no-books">No textbooks available for this period.</p>
+                            <% } %>
+                        </section>
+
+                        <!-- Thursday-Friday: PHILOSOPHY -->
+                        <section class="reading-section">
+                            <h3 class="day-header">Thursday-Friday</h3>
+                            <% if (philosophy && philosophy.length > 0) { %>
+                                <% philosophy.forEach(function(book) { %>
+                                    <%- include('partials/bookCard', { book: book }) %>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="no-books">No philosophy books available for this period.</p>
+                            <% } %>
+                        </section>
+
+                        <!-- Saturday-Sunday: NOVEL -->
+                        <section class="reading-section">
+                            <h3 class="day-header">Saturday-Sunday</h3>
+                            <% if (novels && novels.length > 0) { %>
+                                <% novels.forEach(function(book) { %>
+                                    <%- include('partials/bookCard', { book: book }) %>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="no-books">No novels available for this period.</p>
+                            <% } %>
+                        </section>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+    </div>
+
+    <script>
+        function handleRefresh(btn) {
+            btn.textContent = 'Refreshing...';
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>

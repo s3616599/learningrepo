@@ -1,0 +1,363 @@
+/* ===================================
+   General Styles
+   =================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* ===================================
+   Header & Navigation
+   =================================== */
+.header-nav {
+    background-color: transparent;
+}
+
+.nav-link-custom {
+    color: #1976d2;
+    /*background-color: rgba(25, 118, 210, 0.15);*/
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-link-custom:hover {
+    /*background-color: rgba(25, 118, 210, 0.25);*/
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.nav-link-custom.active {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.breadcrumb-separator {
+    color: #333;
+}
+
+/* ===================================
+   Profile Card
+   =================================== */
+.profile-card {
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: #fff;
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+.greeting {
+    font-size: 1rem;
+    opacity: 0.9;
+    display: block;
+}
+
+.profile-name {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.student-id {
+    background-color: rgba(255, 255, 255, 0.2);
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.email {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* ===================================
+   Reading List Section
+   =================================== */
+.reading-list-title {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.refresh-btn {
+    background-color: #1976d2;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.refresh-btn:hover {
+    background-color: #1565c0;
+}
+
+.refresh-btn:disabled {
+    background-color: #90caf9;
+    cursor: not-allowed;
+}
+
+/* ===================================
+   Day Headers
+   =================================== */
+.day-header {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.reading-section:first-of-type .day-header {
+    margin-top: 0;
+}
+
+/* ===================================
+   Book Card
+   =================================== */
+.book-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.book-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.book-title a {
+    color: #1976d2;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.book-title a:hover {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+.book-description {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.book-category {
+    color: #888;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.book-img {
+    max-height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* ===================================
+   Book Details Page
+   =================================== */
+.book-details {
+    background-color: #fff;
+}
+
+.book-detail-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.book-author {
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.book-detail-description {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.book-meta {
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+.book-detail-img {
+    max-height: 350px;
+    object-fit: cover;
+    width: 100%;
+}
+
+#btn-back {
+    background-color: #1976d2;
+    border: none;
+    padding: 10px 30px;
+}
+
+#btn-back:hover {
+    background-color: #1565c0;
+}
+
+/* ===================================
+   Related Books
+   =================================== */
+.related-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.related-book-card {
+    transition: transform 0.2s ease;
+}
+
+.related-book-card:hover {
+    transform: translateY(-3px);
+}
+
+.related-book-img {
+    height: 150px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.related-book-title {
+    color: #1976d2;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer p {
+    color: #666;
+}
+
+/* ===================================
+   Utility Classes
+   =================================== */
+.no-books,
+.no-related {
+    color: #888;
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+/* ===================================
+   Responsive Design - Small Screens (< 992px)
+   =================================== */
+@media (max-width: 991.98px) {
+    .profile-card {
+        margin-bottom: 20px;
+    }
+    
+    .profile-name {
+        font-size: 2rem;
+    }
+    
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .reading-list-title {
+        font-size: 1.3rem;
+    }
+    
+    .book-detail-title {
+        font-size: 1.6rem;
+    }
+    
+    .book-detail-img {
+        max-height: 280px;
+        margin-bottom: 15px;
+    }
+    
+    .book-img {
+        max-height: 220px;
+    }
+}
+
+/* ===================================
+   Extra Small Screens (< 576px)
+   =================================== */
+@media (max-width: 575.98px) {
+    .profile-name {
+        font-size: 1.6rem;
+    }
+    
+    .profile-img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .reading-list-title {
+        font-size: 1.2rem;
+    }
+    
+    .day-header {
+        font-size: 1.1rem;
+    }
+    
+    .book-detail-title {
+        font-size: 1.4rem;
+    }
+    
+    .related-book-img {
+        height: 100px;
+    }
+    
+    .related-book-title {
+        font-size: 0.75rem;
+    }
+    
+    .nav-link-custom {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .header-nav .container {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

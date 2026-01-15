@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <div class="container mx-auto min-vh-100 d-flex flex-column">
+
+        <%- include('partials/header', { breadcrumb: book.title }) %>
+
+        <!-- Main content -->
+        <main class="flex-grow-1 py-4">
+            <div class="row">
+                <!-- Your profile -->
+                <div class="col-lg-4 col-md-5 mb-4">
+                    <%- include('partials/profile') %>
+                </div>
+
+                <!-- Book details -->
+                <div class="col-lg-8 col-md-7">
+                    <div class="book-details bg-white p-4 rounded shadow-sm">
+                        <div class="row g-4">
+                            <div class="col-md-7 order-md-1 order-2">
+                                <h1 class="book-detail-title"><%= book.title %></h1>
+                                <h4 class="book-author text-muted">By <%= book.author %></h4>
+                                <p class="book-detail-description mt-3"><%= book.description %></p>
+                                <p class="book-meta text-uppercase text-muted">
+                                    <%= book.category %> | Published in <%= book.year %>
+                                </p>
+                            </div>
+                            <div class="col-md-5 order-md-2 order-1">
+                                <img src="<%= book.image %>" alt="Cover image of <%= book.title %>" class="book-detail-img img-fluid rounded shadow">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Related books in the same category -->
+                    <section class="related-books mt-5">
+                        <h3 class="related-title mb-4">Related Books</h3>
+                        <div class="row g-3">
+                            <% if (relatedBooks && relatedBooks.length > 0) { %>
+                                <% relatedBooks.forEach(function(relatedBook) { %>
+                                    <div class="col-lg-4 col-md-6 col-6">
+                                        <div class="related-book-card text-center p-3 bg-white rounded shadow-sm h-100">
+                                            <a href="/book/<%= encodeURIComponent(relatedBook.title) %>" class="text-decoration-none">
+                                                <img src="<%= relatedBook.image %>" alt="Cover image of <%= relatedBook.title %>" class="related-book-img img-fluid rounded mb-2">
+                                                <p class="related-book-title mb-0"><%= relatedBook.title %> By <%= relatedBook.author %></p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                <% }); %>
+                            <% } else { %>
+                                <p class="no-related text-muted">No related books found.</p>
+                            <% } %>
+                        </div>
+                    </section>
+
+                    <!-- Back button here -->
+                    <div class="mt-4">
+                        <a href="/" class="btn btn-primary" id="btn-back">Back</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <%- include('partials/footer') %>
+    </div>
+</body>
+</html>
