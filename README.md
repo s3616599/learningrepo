@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Weekly Reading List - COSC3060/61 Practice Test Solution
 
 ## Project Structure
@@ -97,3 +98,6 @@ npm run start   # Starts server at http://localhost:4000
 3. **Testing the Refresh**: Click "Refresh" to load a different random reading list each time.
 
 4. **Related Books**: On the book page, related books are from the same category.
+=======
+# learningrepo
+>>>>>>> 3382893558b9b867740bc61cf34ed30880c8800c
